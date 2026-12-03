@@ -45,7 +45,7 @@
   },
   "Add-PnPBrandCenterFont": {
     "description": [
-      "This cmdlet allows a font to be uploaded to the tenant Brand Center. The font will be available for use in the tenant and site collection Brand Center. Use Use-PnPBrandCenterFontPackage to apply the font to the current site. Use Get-PnPBrandCenterFontPackage to retrieve the available fonts."
+      "This cmdlet allows a font to be uploaded to the tenant Brand Center. The font will be available for use in the tenant and site collection Brand Center. For .ttf and .otf files, the font family name and font face (for example \"Lato\" and \"Bold Italic\") are read from the font file and set on the uploaded file, as the Brand Center page does. Brand Center and Get-PnPBrandCenterFont only list fonts that have them. For other formats, such as .woff2, a warning is shown and they are not set. Use Use-PnPBrandCenterFontPackage to apply the font to the current site. Use Get-PnPBrandCenterFontPackage to retrieve the available fonts."
     ],
     "body": [
       "Add-PnPBrandCenterFont -Path $1"
@@ -877,6 +877,17 @@
     ],
     "prefix": [
       "Add-PnPTeamsChannel"
+    ]
+  },
+  "Add-PnPTeamsChannelApp": {
+    "description": [
+      "Allows to add an app to an existing shared Channel."
+    ],
+    "body": [
+      "Add-PnPTeamsChannelApp -Team $1 -Channel $2 -App $3"
+    ],
+    "prefix": [
+      "Add-PnPTeamsChannelApp"
     ]
   },
   "Add-PnPTeamsChannelUser": {
@@ -4003,6 +4014,17 @@
       "Get-PnPTeamsChannel"
     ]
   },
+  "Get-PnPTeamsChannelApp": {
+    "description": [
+      "Allows to retrieve apps in channel. By using `Identity` it is possible to retrieve a specific single app."
+    ],
+    "body": [
+      "Get-PnPTeamsChannelApp -Team $1 -Channel $2"
+    ],
+    "prefix": [
+      "Get-PnPTeamsChannelApp"
+    ]
+  },
   "Get-PnPTeamsChannelFilesFolder": {
     "description": [
       "Allows to retrieve folder metadata for specified channel."
@@ -5884,6 +5906,17 @@
       "Remove-PnPAvailableSiteClassification"
     ]
   },
+  "Remove-PnPBrandCenterFont": {
+    "description": [
+      "Removes a font file from the tenant's brand fonts library (Tenant.RemoveBrandFontFile). It accepts the fonts returned by Get-PnPBrandCenterFont through the pipeline, using their FileName. Returns the results SharePoint reports, each with GeoLocation, Status and Message (on a multi-geo tenant, one per geo location). It does not change the Office font library. To stop Office apps offering a font, remove it from Brand Center, then run Sync-PnPBrandCenterOfficeFont -RemoveMissing. It asks for confirmation; use -Confirm:$false to skip it."
+    ],
+    "body": [
+      "Remove-PnPBrandCenterFont "
+    ],
+    "prefix": [
+      "Remove-PnPBrandCenterFont"
+    ]
+  },
   "Remove-PnPContainer": {
     "description": [
       "When admins delete a Container, it is moved into the Recycle Bin. A deleted Container can be restored from the Recycle Bin within 93 days. If a Container is deleted from the Recycle Bin, or it exceeds the 93-day retention period, it is permanently deleted. Deleting a Container deletes everything within it, including all documents and files. You can view all deleted Containers in the Recycle Bin with the Get-PnPDeletedContainer cmdlet. Use `-SkipRecycleBin` to permanently delete the Container straight away. It then cannot be restored."
@@ -6850,6 +6883,17 @@
     ],
     "prefix": [
       "Remove-PnPTeamsChannel"
+    ]
+  },
+  "Remove-PnPTeamsChannelApp": {
+    "description": [
+      "Allows to remove a app from shared channel."
+    ],
+    "body": [
+      "Remove-PnPTeamsChannelApp -Team $1 -Channel $2 -Identity $3"
+    ],
+    "prefix": [
+      "Remove-PnPTeamsChannelApp"
     ]
   },
   "Remove-PnPTeamsChannelUser": {
@@ -8326,6 +8370,17 @@
       "Set-PnPMultiGeoExperience"
     ]
   },
+  "Set-PnPOfficeFontCatalog": {
+    "description": [
+      "Uploads the .ttf and .otf fonts in a folder to the Office font library (the organization assets library with OrgAssetType OfficeFontLibrary), and publishes a new font catalog that lists exactly those fonts. Office desktop and web apps read that catalog to offer the fonts. It does the same as Set-SPOCustomFontCatalog, but works on a PnP connection (including access tokens), and builds the font catalog itself: it needs neither the SharePoint Online Management Shell module nor Windows. Like Set-SPOCustomFontCatalog, it replaces the previous upload: afterwards Office offers only the fonts in the folder. To add fonts without listing the existing ones again, use Sync-PnPBrandCenterOfficeFont. The cmdlet also removes and adds the Office font library registration around the upload, as Microsoft documents for changing a font library, and registers the library if it is not registered yet. See Registration. Office apps pick up the new catalog when they next refresh it, which can take up to 24 hours. Publishing again in the meantime restarts the wait. If publishing fails with \"its upload state is broken\", the library's previous upload cannot be replaced (Set-SPOCustomFontCatalog fails the same way). Register a new Office font library and publish to it, or ask Microsoft support to reset it. Other file types (such as .woff, .woff2 and .ttc) are skipped with a warning: Office apps do not use them. The public CDN must be enabled. If another library is already registered as the Office font library, the cmdlet fails. Fonts and their catalog are stored on the public CDN: anyone who has their URLs can read them, including people outside your organization. Do not publish fonts whose license forbids cloud hosting."
+    ],
+    "body": [
+      "Set-PnPOfficeFontCatalog -FontFolder $1"
+    ],
+    "prefix": [
+      "Set-PnPOfficeFontCatalog"
+    ]
+  },
   "Set-PnPOrgAssetsLibrary": {
     "description": [
       "Updates a document library which was already set as an organizational asset source in your SharePoint Online Tenant. It may take some time before this change will be reflected in the web interface."
@@ -9281,6 +9336,17 @@
     ],
     "prefix": [
       "Sync-PnPAppToTeams"
+    ]
+  },
+  "Sync-PnPBrandCenterOfficeFont": {
+    "description": [
+      "Brings the Office font library (the organization assets library with OrgAssetType OfficeFontLibrary) in line with a source: the Brand Center font library, or a local folder. Office desktop and web apps then offer the source's .ttf and .otf fonts. 1. The font file names of the source and of the Office font library are compared. When nothing changed, the cmdlet stops: nothing is downloaded or uploaded. 2. Otherwise the fonts the library keeps and the new ones are all published again, with a new font catalog, replacing the previous upload the way Set-SPOCustomFontCatalog does. The catalog is built by PnP itself: no SharePoint Online Management Shell module and no Windows are needed. 3. Around that upload, the Office font library registration is removed and added again, as Microsoft documents for changing a font library (Remove-SPOOrgAssetsLibrary, upload, Add-SPOOrgAssetsLibrary). The public CDN origin and the thumbnail are kept, and the registration is added again even if the upload fails. Use -KeepRegistration to skip this. See Set-PnPOfficeFontCatalog. 4. Office apps pick up the new catalog when they next refresh it, which can take up to 24 hours. Publishing again in the meantime restarts the wait. 5. With -RemoveMissing, the Office fonts that are not in the source are deleted and dropped from the catalog. Before changing anything, the cmdlet asks for confirmation and lists the fonts it will add and remove. Use -WhatIf to see that list without changing anything, and -Force to skip the confirmation. The public CDN must be enabled, and an Office font library must be configured. Fonts and their catalog are stored on the public CDN: anyone who has their URLs can read them, including people outside your organization. Do not publish fonts whose license forbids cloud hosting."
+    ],
+    "body": [
+      "Sync-PnPBrandCenterOfficeFont "
+    ],
+    "prefix": [
+      "Sync-PnPBrandCenterOfficeFont"
     ]
   },
   "Sync-PnPSharePointUserProfilesFromAzureActiveDirectory": {

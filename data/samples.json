@@ -8503,11 +8503,18 @@
         {
           "name": "Dan Toft",
           "pictureUrl": "https://github.com/tanddant.png"
+        },
+        {
+          "name": "Elliot Margot",
+          "pictureUrl": "https://github.com/OwnOptic.png"
         }
       ],
       "tags": [
         "Connect-PnPOnline",
-        "Get-PnPMicrosoft365Group"
+        "Get-PnPMicrosoft365Group",
+        "m365 login",
+        "m365 teams team list",
+        "m365 entra m365group user list"
       ]
     },
     {

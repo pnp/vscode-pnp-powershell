@@ -401,6 +401,11 @@
       "docs": "https://pnp.github.io/powershell/cmdlets/Add-PnPTeamsChannel.html"
     },
     {
+      "name": "Add-PnPTeamsChannelApp",
+      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Add-PnPTeamsChannelApp.md",
+      "docs": "https://pnp.github.io/powershell/cmdlets/Add-PnPTeamsChannelApp.html"
+    },
+    {
       "name": "Add-PnPTeamsChannelUser",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Add-PnPTeamsChannelUser.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Add-PnPTeamsChannelUser.html"
@@ -1821,6 +1826,11 @@
       "docs": "https://pnp.github.io/powershell/cmdlets/Get-PnPTeamsChannel.html"
     },
     {
+      "name": "Get-PnPTeamsChannelApp",
+      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Get-PnPTeamsChannelApp.md",
+      "docs": "https://pnp.github.io/powershell/cmdlets/Get-PnPTeamsChannelApp.html"
+    },
+    {
       "name": "Get-PnPTeamsChannelFilesFolder",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Get-PnPTeamsChannelFilesFolder.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Get-PnPTeamsChannelFilesFolder.html"
@@ -2676,6 +2686,11 @@
       "docs": "https://pnp.github.io/powershell/cmdlets/Remove-PnPAvailableSiteClassification.html"
     },
     {
+      "name": "Remove-PnPBrandCenterFont",
+      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Remove-PnPBrandCenterFont.md",
+      "docs": "https://pnp.github.io/powershell/cmdlets/Remove-PnPBrandCenterFont.html"
+    },
+    {
       "name": "Remove-PnPContainer",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Remove-PnPContainer.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Remove-PnPContainer.html"
@@ -3114,6 +3129,11 @@
       "name": "Remove-PnPTeamsChannel",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Remove-PnPTeamsChannel.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Remove-PnPTeamsChannel.html"
+    },
+    {
+      "name": "Remove-PnPTeamsChannelApp",
+      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Remove-PnPTeamsChannelApp.md",
+      "docs": "https://pnp.github.io/powershell/cmdlets/Remove-PnPTeamsChannelApp.html"
     },
     {
       "name": "Remove-PnPTeamsChannelUser",
@@ -3786,6 +3806,11 @@
       "docs": "https://pnp.github.io/powershell/cmdlets/Set-PnPMultiGeoExperience.html"
     },
     {
+      "name": "Set-PnPOfficeFontCatalog",
+      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Set-PnPOfficeFontCatalog.md",
+      "docs": "https://pnp.github.io/powershell/cmdlets/Set-PnPOfficeFontCatalog.html"
+    },
+    {
       "name": "Set-PnPOrgAssetsLibrary",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Set-PnPOrgAssetsLibrary.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Set-PnPOrgAssetsLibrary.html"
@@ -4219,6 +4244,11 @@
       "name": "Sync-PnPAppToTeams",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Sync-PnPAppToTeams.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Sync-PnPAppToTeams.html"
+    },
+    {
+      "name": "Sync-PnPBrandCenterOfficeFont",
+      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Sync-PnPBrandCenterOfficeFont.md",
+      "docs": "https://pnp.github.io/powershell/cmdlets/Sync-PnPBrandCenterOfficeFont.html"
     },
     {
       "name": "Sync-PnPSharePointUserProfilesFromAzureActiveDirectory",

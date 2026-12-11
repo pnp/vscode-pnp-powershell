@@ -3659,6 +3659,27 @@
       ]
     },
     {
+      "title": "SPO - Empty Document Libraries Report",
+      "url": "https://pnp.github.io/script-samples/spo-empty-document-libraries-report/README.html",
+      "rawUrl": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-empty-document-libraries-report/README.md",
+      "description": "Identify SharePoint Online document libraries containing zero items and export their details to a timestamped CSV report.",
+      "image": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-empty-document-libraries-report/assets/preview.png",
+      "type": "powershell",
+      "tabTag": "#tab/pnpps",
+      "authors": [
+        {
+          "name": "Josiah Opiyo",
+          "pictureUrl": "https://github.com/ojopiyo.png"
+        }
+      ],
+      "tags": [
+        "Connect-PnPOnline",
+        "Get-PnPList",
+        "Export-Csv",
+        "Disconnect-PnPOnline"
+      ]
+    },
+    {
       "title": "Empty SharePoint Online Site Recycle Bin",
       "url": "https://pnp.github.io/script-samples/spo-empty-recycle-bin/README.html",
       "rawUrl": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-empty-recycle-bin/README.md",
@@ -7348,6 +7369,28 @@
         "m365 spo site list",
         "m365 spo site apppermission list",
         "m365 spo site apppermission remove"
+      ]
+    },
+    {
+      "title": "SPO - Risky File Types Assessment",
+      "url": "https://pnp.github.io/script-samples/spo-risky-file-types-assessment/README.html",
+      "rawUrl": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-risky-file-types-assessment/README.md",
+      "description": "Performs a read-only assessment of a SharePoint Online document library to identify potentially risky file extensions and export file metadata to CSV.",
+      "image": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-risky-file-types-assessment/assets/preview.png",
+      "type": "powershell",
+      "tabTag": "#tab/pnpps",
+      "authors": [
+        {
+          "name": "Josiah Opiyo",
+          "pictureUrl": "https://github.com/ojopiyo.png"
+        }
+      ],
+      "tags": [
+        "Connect-PnPOnline",
+        "Get-PnPListItem",
+        "SharePoint Online",
+        "File type assessment",
+        "Security"
       ]
     },
     {

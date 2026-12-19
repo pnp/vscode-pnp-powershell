@@ -646,11 +646,6 @@
       "docs": "https://pnp.github.io/powershell/cmdlets/Disable-PnPPageScheduling.html"
     },
     {
-      "name": "Disable-PnPPowerShellTelemetry",
-      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Disable-PnPPowerShellTelemetry.md",
-      "docs": "https://pnp.github.io/powershell/cmdlets/Disable-PnPPowerShellTelemetry.html"
-    },
-    {
       "name": "Disable-PnPSharingForNonOwnersOfSite",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Disable-PnPSharingForNonOwnersOfSite.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Disable-PnPSharingForNonOwnersOfSite.html"
@@ -694,11 +689,6 @@
       "name": "Enable-PnPPageScheduling",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Enable-PnPPageScheduling.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Enable-PnPPageScheduling.html"
-    },
-    {
-      "name": "Enable-PnPPowerShellTelemetry",
-      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Enable-PnPPowerShellTelemetry.md",
-      "docs": "https://pnp.github.io/powershell/cmdlets/Enable-PnPPowerShellTelemetry.html"
     },
     {
       "name": "Enable-PnPPrivilegedIdentityManagement",
@@ -1524,11 +1514,6 @@
       "name": "Get-PnPPowerPlatformSolution",
       "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Get-PnPPowerPlatformSolution.md",
       "docs": "https://pnp.github.io/powershell/cmdlets/Get-PnPPowerPlatformSolution.html"
-    },
-    {
-      "name": "Get-PnPPowerShellTelemetryEnabled",
-      "url": "https://raw.githubusercontent.com/pnp/powershell/dev/documentation/Get-PnPPowerShellTelemetryEnabled.md",
-      "docs": "https://pnp.github.io/powershell/cmdlets/Get-PnPPowerShellTelemetryEnabled.html"
     },
     {
       "name": "Get-PnPPrivilegedIdentityManagementEligibleAssignment",

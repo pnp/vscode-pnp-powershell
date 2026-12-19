@@ -12,7 +12,7 @@
   },
   "Add-PnPApp": {
     "description": [
-      "Allows to upload an app to the app catalog at tenant or site collection level. By specifying `-Publish` option it is possible to deploy/trust it at the same time."
+      "Allows to upload an app to the app catalog at tenant or site collection level. By specifying `-Publish` option it is possible to deploy/trust it at the same time. ### App-only tenant app catalog uploads Microsoft's planned cutoff for using `Sites.ReadWrite.All` alone for affected tenant app catalog writes is **January 31, 2027**. This affects both new uploads and replacements using `-Overwrite`, including packages that do not register a tenant-wide extension. Before the cutoff, add the **application** permission `SharePointTenantSettings.ReadWrite.All` under **Office 365 SharePoint Online** on the application registration, grant tenant administrator consent, reconnect to acquire a new SharePoint access token, and retest the upload. The permission with the same name under **Microsoft Graph** does not satisfy this SharePoint check. Retain the other site or tenant permissions required by your workflow. Delegated authentication and site collection app catalogs (`-Scope Site`) are not affected by this additional requirement. It does not apply to read-only or delete operations, or to the runtime use of already deployed solutions. If an app-only tenant upload is denied, verify the SharePoint resource, administrator consent, the new token's `roles` claim, and the existing workflow permissions. See Configure app-only permissions for tenant App Catalog operations."
     ],
     "body": [
       "Add-PnPApp "
@@ -1233,10 +1233,10 @@
   },
   "Connect-PnPOnline": {
     "description": [
-      "Connects to a SharePoint site or another API and creates a context that is required for the other PnP Cmdlets. See https://pnp.github.io/powershell/articles/connecting.html for more information on the options to connect."
+      "Connects and authenticates to PnP PowerShell. When `-Url` is provided, the connection includes a SharePoint ClientContext and PnPContext for SharePoint cmdlets. When `-Url` is omitted, the connection is authentication-only and can be used by Graph, Azure Resource Manager, Planner, Graph Connector Service and other non-SharePoint cmdlets that do not require a SharePoint context. A SharePoint URL is still required for SharePoint cmdlets, `-CreateDrive`, `-ValidateConnection`, `-TransformationOnPrem`, `-CurrentCredentials` and SharePoint ACS app-only connections. See https://pnp.github.io/powershell/articles/connecting.html for more information on the options to connect."
     ],
     "body": [
-      "Connect-PnPOnline -Interactive $1 -Url $2"
+      "Connect-PnPOnline -Interactive $1"
     ],
     "prefix": [
       "Connect-PnPOnline"
@@ -1418,17 +1418,6 @@
       "Disable-PnPPageScheduling"
     ]
   },
-  "Disable-PnPPowerShellTelemetry": {
-    "description": [
-      "This cmdlet disables sending of telemetry data."
-    ],
-    "body": [
-      "Disable-PnPPowerShellTelemetry "
-    ],
-    "prefix": [
-      "Disable-PnPPowerShellTelemetry"
-    ]
-  },
   "Disable-PnPSharingForNonOwnersOfSite": {
     "description": [
       "Configures the site to only allow sharing of the site and items in the site by owners. At this point there is no interface available yet to undo this action through script. You will have to do so through the user interface of SharePoint."
@@ -1526,17 +1515,6 @@
     ],
     "prefix": [
       "Enable-PnPPageScheduling"
-    ]
-  },
-  "Enable-PnPPowerShellTelemetry": {
-    "description": [
-      "This cmdlet Enables sending of telemetry data."
-    ],
-    "body": [
-      "Enable-PnPPowerShellTelemetry "
-    ],
-    "prefix": [
-      "Enable-PnPPowerShellTelemetry"
     ]
   },
   "Enable-PnPPrivilegedIdentityManagement": {
@@ -1948,7 +1926,7 @@
   },
   "Get-PnPConnection": {
     "description": [
-      "Returns a PnP PowerShell Connection for use with the -Connection parameter on other cmdlets."
+      "Returns a PnP PowerShell Connection for use with the -Connection parameter on other cmdlets. This includes authentication-only connections made with Connect-PnPOnline without `-Url`, which hold no SharePoint context."
     ],
     "body": [
       "Get-PnPConnection "
@@ -2729,7 +2707,7 @@
   },
   "Get-PnPHubSite": {
     "description": [
-      ""
+      "Retrieves the properties of all hub sites in the tenant, or of a specific hub site when `-Identity` is provided. When `-Identity` refers to a site that is not a hub site, nothing is returned."
     ],
     "body": [
       "Get-PnPHubSite "
@@ -3352,17 +3330,6 @@
     ],
     "prefix": [
       "Get-PnPPowerPlatformSolution"
-    ]
-  },
-  "Get-PnPPowerShellTelemetryEnabled": {
-    "description": [
-      "In order to help to make PnP PowerShell better, we can track anonymous telemetry. For more information on what we collect and how to prevent this data from being collected, visit Configure PnP PowerShell."
-    ],
-    "body": [
-      "Get-PnPPowerShellTelemetryEnabled "
-    ],
-    "prefix": [
-      "Get-PnPPowerShellTelemetryEnabled"
     ]
   },
   "Get-PnPPrivilegedIdentityManagementEligibleAssignment": {

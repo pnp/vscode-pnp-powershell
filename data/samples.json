@@ -2101,7 +2101,11 @@
         "Get-PnPListItem",
         "Get-PnPFileSharingLink",
         "Get-PnPFolderSharingLink",
-        "Get-PnPWeb"
+        "Get-PnPWeb",
+        "m365 login",
+        "m365 status",
+        "spo file list",
+        "spo file sharinglink list"
       ]
     },
     {
@@ -7179,6 +7183,30 @@
       ],
       "tags": [
         "Get-PnPClientSidePage"
+      ]
+    },
+    {
+      "title": "Report content approval and draft versions in document libraries",
+      "url": "https://pnp.github.io/script-samples/spo-report-library-approval-drafts/README.html",
+      "rawUrl": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-report-library-approval-drafts/README.md",
+      "description": "Read-only report of versioning, content approval and draft status for every document library in one or more SharePoint sites.",
+      "image": "https://raw.githubusercontent.com/pnp/script-samples/main/scripts/spo-report-library-approval-drafts/assets/preview.png",
+      "type": "powershell",
+      "tabTag": "#tab/pnpps",
+      "authors": [
+        {
+          "name": "Kaspars Jurjans",
+          "pictureUrl": "https://github.com/jurjans.png"
+        }
+      ],
+      "tags": [
+        "Connect-PnPOnline",
+        "Get-PnPList",
+        "Get-PnPListItem",
+        "Content Approval",
+        "Versioning",
+        "Drafts",
+        "Copilot readiness"
       ]
     },
     {
